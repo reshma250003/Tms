@@ -3,12 +3,14 @@ from sqlalchemy.orm import Session
 from app.db.database import get_db
 from app.schemas.task_schema import TaskCreate, TaskUpdate, TaskResponse
 from app.services import task_service
-from typing import List
+from typing import List, Union
 
 router = APIRouter(prefix="/tasks", tags=["Tasks"])
 
-@router.post("/", response_model=TaskResponse)
-def create_task(task: TaskCreate, db: Session = Depends(get_db)):
+@router.post("/", response_model=Union[List[TaskResponse], TaskResponse])
+def create_task(task: Union[List[TaskCreate], TaskCreate], db: Session = Depends(get_db)):
+    if isinstance(task, list):
+        return task_service.create_tasks_service(db, task)
     return task_service.create_task_service(db, task)
 
 @router.get("/{task_id}", response_model=TaskResponse)

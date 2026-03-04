@@ -4,6 +4,9 @@ from fastapi import HTTPException
 def create_task_service(db, task_data):
     return task_repository.create_task(db, task_data)
 
+def create_tasks_service(db, tasks_data):
+    return task_repository.create_tasks(db, tasks_data)
+
 def get_task_service(db, task_id):
     task = task_repository.get_task(db, task_id)
     if not task:

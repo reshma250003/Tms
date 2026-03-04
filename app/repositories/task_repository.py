@@ -8,6 +8,14 @@ def create_task(db: Session, task_data):
     db.refresh(task)
     return task
 
+def create_tasks(db: Session, tasks_data):
+    tasks = [Task(**task_data.dict()) for task_data in tasks_data]
+    db.add_all(tasks)
+    db.commit()
+    for task in tasks:
+        db.refresh(task)
+    return tasks
+
 def get_task(db: Session, task_id: int):
     return db.query(Task).filter(Task.id == task_id).first()
 
